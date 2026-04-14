@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 實戰演練工作坊報名表</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #4f46e5, #9333ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .loading-spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid #fff;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex justify-center items-center">
+
+    <div class="fixed top-20 left-10 text-white/20 text-6xl floating" style="animation-delay: 0s;"><i class="fas fa-robot"></i></div>
+    <div class="fixed bottom-20 right-10 text-white/20 text-6xl floating" style="animation-delay: 1s;"><i class="fas fa-brain"></i></div>
+    
+    <div class="max-w-4xl w-full glass-card p-6 md:p-12 z-10">
+        <header class="text-center mb-10">
+            <span class="bg-indigo-100 text-indigo-700 px-4 py-1 rounded-full text-sm font-bold tracking-wider mb-4 inline-block">教育訓練課程</span>
+            <h1 class="text-3xl md:text-4xl font-black gradient-text mb-4">運用 AI 快速打造高效能表單工作坊</h1>
+            <p class="text-gray-600">提升行政效能，讓我們一起與 AI 共舞！</p>
+        </header>
+
+        <form id="registrationForm" class="space-y-8">
+            <!-- Section 1: 基本資料 -->
+            <div>
+                <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span class="bg-indigo-600 text-white w-7 h-7 rounded-full inline-flex items-center justify-center mr-2 text-sm">1</span>
+                    基本資料填寫
+                </h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">姓名</label>
+                        <input type="text" name="name" placeholder="請輸入姓名" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-indigo-500" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">電子郵件 (Email)</label>
+                        <input type="email" name="email" placeholder="example@email.com" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-indigo-500" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">單位</label>
+                        <input type="text" name="department" placeholder="所屬部門名稱" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-indigo-500" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">職稱 (必填)</label>
+                        <select name="jobTitle" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-indigo-500" required>
+                            <option value="">請選擇職稱</option>
+                            <option value="醫師">醫師</option>
+                            <option value="護理師">護理師</option>
+                            <option value="醫事人員">醫事人員</option>
+                            <option value="行政人員">行政人員</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <label class="block text-gray-700 font-semibold mb-2">是否需要茶水點心？</label>
+                    <div class="flex space-x-6">
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="radio" name="snack" value="是" class="w-4 h-4 text-indigo-600" required>
+                            <span>是</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="radio" name="snack" value="否" class="w-4 h-4 text-indigo-600">
+                            <span>否</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-gray-100">
+
+            <!-- Section 2: 數位能力 -->
+            <div>
+                <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span class="bg-indigo-600 text-white w-7 h-7 rounded-full inline-flex items-center justify-center mr-2 text-sm">2</span>
+                    數位能力與需求調查
+                </h3>
+                
+                <div class="mb-8">
+                    <label class="block text-gray-700 font-semibold mb-4">您目前的 AI 工具使用頻率為何？</label>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <label class="border-2 border-gray-100 rounded-xl p-3 text-center cursor-pointer hover:border-indigo-200 transition-all">
+                            <input type="radio" name="frequency" value="重度使用者" class="mb-2" required><br>
+                            <span class="text-sm font-bold">重度使用者</span>
+                        </label>
+                        <label class="border-2 border-gray-100 rounded-xl p-3 text-center cursor-pointer hover:border-indigo-200 transition-all">
+                            <input type="radio" name="frequency" value="中度使用者" class="mb-2"><br>
+                            <span class="text-sm font-bold">中度使用者</span>
+                        </label>
+                        <label class="border-2 border-gray-100 rounded-xl p-3 text-center cursor-pointer hover:border-indigo-200 transition-all">
+                            <input type="radio" name="frequency" value="輕度使用者" class="mb-2"><br>
+                            <span class="text-sm font-bold">輕度使用者</span>
+                        </label>
+                        <label class="border-2 border-gray-100 rounded-xl p-3 text-center cursor-pointer hover:border-indigo-200 transition-all">
+                            <input type="radio" name="frequency" value="新手" class="mb-2"><br>
+                            <span class="text-sm font-bold">新手</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <label class="block text-gray-700 font-semibold mb-4">曾嘗試過的 AI 工具 (可複選)</label>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        <label class="flex items-center space-x-3 bg-gray-50 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" name="tool_chatgpt" value="ChatGPT" class="w-4 h-4 text-indigo-600">
+                            <span>ChatGPT</span>
+                        </label>
+                        <label class="flex items-center space-x-3 bg-gray-50 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" name="tool_gemini" value="Gemini" class="w-4 h-4 text-indigo-600">
+                            <span>Gemini</span>
+                        </label>
+                        <label class="flex items-center space-x-3 bg-gray-50 p-3 rounded-lg cursor-pointer">
+                            <input type="checkbox" name="tool_copilot" value="Copilot" class="w-4 h-4 text-indigo-600">
+                            <span>Copilot</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <label class="block text-gray-700 font-semibold mb-4">信心分數 (1-5)</label>
+                    <div class="flex justify-between items-center max-w-xs mx-auto">
+                        <input type="range" name="confidence" min="1" max="5" step="1" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <label class="block text-gray-700 font-semibold mb-4">最希望解決的問題 (至多 2 項)</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center p-3 border rounded-xl cursor-pointer">
+                            <input type="checkbox" name="pain" value="文案撰寫" class="mr-4 w-4 h-4 text-indigo-600" onchange="limitCheck(this)">
+                            <span>文案撰寫</span>
+                        </label>
+                        <label class="flex items-center p-3 border rounded-xl cursor-pointer">
+                            <input type="checkbox" name="pain" value="數據處理" class="mr-4 w-4 h-4 text-indigo-600" onchange="limitCheck(this)">
+                            <span>數據處理</span>
+                        </label>
+                        <label class="flex items-center p-3 border rounded-xl cursor-pointer">
+                            <input type="checkbox" name="pain" value="資訊檢索" class="mr-4 w-4 h-4 text-indigo-600" onchange="limitCheck(this)">
+                            <span>資訊檢索</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <label class="block text-gray-700 font-semibold mb-2">會前補充</label>
+                    <textarea name="note" rows="3" class="w-full p-4 rounded-xl border border-gray-300 focus:ring-indigo-500"></textarea>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-black py-4 rounded-xl shadow-lg hover:shadow-indigo-200 hover:-translate-y-1 transition-all text-xl flex justify-center items-center">
+                <span id="btnText">立即送出報名</span>
+                <div id="btnLoading" class="loading-spinner hidden ml-3"></div>
+            </button>
+        </form>
+
+        <footer class="mt-12 pt-8 border-t border-gray-100 text-center text-sm text-gray-500">
+            <p>主辦單位： 大林慈濟醫院教學部 | 聯絡人： 吳秉南 (分機 33455)</p>
+        </footer>
+    </div>
+
+    <div id="successModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl">
+            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">送出成功！</h2>
+            <p class="text-gray-600 mb-6">資料已成功匯入試算表，期待見到您！</p>
+            <button onclick="closeModal()" class="w-full bg-gray-800 text-white py-3 rounded-xl font-bold">完成</button>
+        </div>
+    </div>
+
+    <script>
+        // 已更新為您提供的 Apps Script 網址
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzAJe_8bM4ToSFACjBAEZfEnb0CMjrX51OO3q61k8lcNI-JlDCH0K3AxdpsxsCARRjS/exec';
+
+        function limitCheck(checkbox) {
+            const boxes = document.getElementsByName('pain');
+            const checkedCount = Array.from(boxes).filter(b => b.checked).length;
+            if (checkedCount > 2) {
+                checkbox.checked = false;
+                alert('最多選 2 項喔！');
+            }
+        }
+
+        const form = document.getElementById('registrationForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoading = document.getElementById('btnLoading');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            
+            // 鎖定按鈕
+            submitBtn.disabled = true;
+            btnText.innerText = '資料傳送中...';
+            btnLoading.classList.remove('hidden');
+
+            // 整理資料
+            const formData = new FormData(form);
+            
+            // 處理多選工具
+            let tools = [];
+            if (formData.get('tool_chatgpt')) tools.push(formData.get('tool_chatgpt'));
+            if (formData.get('tool_gemini')) tools.push(formData.get('tool_gemini'));
+            if (formData.get('tool_copilot')) tools.push(formData.get('tool_copilot'));
+            formData.append('tools', tools.join(', '));
+
+            // 處理多選痛點
+            let pains = formData.getAll('pain').join(', ');
+            formData.append('pains', pains);
+
+            // 送出到 Google Sheets
+            fetch(scriptURL, { method: 'POST', body: formData })
+                .then(response => {
+                    submitBtn.disabled = false;
+                    btnText.innerText = '立即送出報名';
+                    btnLoading.classList.add('hidden');
+                    document.getElementById('successModal').classList.remove('hidden');
+                    document.getElementById('successModal').classList.add('flex');
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    submitBtn.disabled = false;
+                    btnText.innerText = '立即送出報名';
+                    btnLoading.classList.add('hidden');
+                    alert('傳送發生錯誤，請檢查網路連線或 Script 設定。');
+                });
+        });
+
+        function closeModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            document.getElementById('successModal').classList.remove('flex');
+            form.reset();
+        }
+    </script>
+</body>
+</html>
